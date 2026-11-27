@@ -1,0 +1,40 @@
+{
+ "_說明": "地點。地點可以重複前往；每個調查事件（investigations.json）只算一次。scene 決定外勤畫面的插畫種類。",
+ "places": [
+  {
+   "id": "archive",
+   "name": "鎮立圖書館資料室",
+   "scene": "archive"
+  },
+  {
+   "id": "desk",
+   "name": "事務所・阿蘭的書桌",
+   "scene": "archive"
+  },
+  {
+   "id": "maproom",
+   "name": "地圖室",
+   "scene": "archive"
+  },
+  {
+   "id": "wall",
+   "name": "大林糖廠圍牆外",
+   "scene": "out"
+  },
+  {
+   "id": "station",
+   "name": "大林車站前",
+   "scene": "out"
+  },
+  {
+   "id": "studio",
+   "name": "車站前的文史工作室",
+   "scene": "archive"
+  },
+  {
+   "id": "banyan",
+   "name": "宿舍區的榕樹下",
+   "scene": "talk"
+  }
+ ]
+}

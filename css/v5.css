@@ -1,0 +1,99 @@
+/* 塵封的財富・原型 v5：v4 外觀（taisho.css）之上，新增 v5 的介面元件：
+   四階段事件列、前置查找資料卡、提示列、道具箱、證據關聯網的關係按鈕、人物剪影（立繪待補）、暫代玩法標籤 */
+
+/* 四階段 */
+.stagebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:0 0 10px;border-bottom:1px dashed #a7815e}
+.stages{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.stages li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid #c4a27d;border-radius:20px;color:#8b6a55;font:400 14px var(--serif);letter-spacing:.06em;background:#f6e7c8}
+.stages li i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#d9bf98;color:#5a3a2c;font:400 13px var(--serif);font-style:normal}
+.stages li.now{background:var(--wine);border-color:#542d2d;color:#ffebc5}
+.stages li.now i{background:var(--gold);color:#3a1f17}
+.stages li.done{color:#416963;border-color:#7ea59c}.stages li.done i{background:#416963;color:#fff}
+.hintb{margin-left:auto;white-space:nowrap}
+.hint-tx{flex-basis:100%;margin:0;color:#5c3b2d;font-size:15px}
+.hint-tx:empty{display:none}
+.replay-tag{padding:2px 10px;border:1px solid var(--green);color:var(--green);border-radius:3px;font:400 13px var(--serif)}
+.demo.standin{background:#e9dcc4;color:#6d3a26;border:1px dashed #9c694299}
+
+/* 前置查找 */
+.lookup .q{font:400 19px/1.5 var(--serif);color:var(--ink);margin:.2em 0 .8em}
+.lk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lk-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 14px 16px;min-height:132px;background:#f8ebcf;border:1px solid #a7815e;box-shadow:0 3px 0 #bb9973,0 6px 14px #4c302822;color:var(--ink);font:400 15px/1.5 var(--kai);transform:rotate(-.4deg)}
+.lk-card:nth-child(2){transform:rotate(.5deg)}.lk-card:nth-child(3){transform:rotate(-.2deg)}
+.lk-card .kind{align-self:flex-start;padding:1px 8px;border:1px solid #a46d48;color:#8a4a33;font:400 12px var(--sans)}
+.lk-card b{font:400 18px/1.35 var(--serif);letter-spacing:.04em}
+.lk-card small{color:#6f5243;font-size:14px}
+.lk-card:hover:not(:disabled){background:#fff3dc;transform:translateY(-2px)}
+.lk-card.right{outline:3px solid var(--green);background:#e7efe2}
+.lk-card.wrong{opacity:.55;text-decoration:line-through #b8392f}
+.lookup .fb{margin:12px 0}
+.carry{margin:-.3em 0 .8em;color:#5c3b2d;font-size:14px}
+.chip{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid #a7815e;border-radius:3px;background:#f0dab1;font:400 13px var(--sans);color:#4c3028}
+.chip.new{background:var(--wine);color:#ffebc5;border-color:#542d2d}
+.items-got{margin:10px 0}
+.sup{color:#5c3b2d;border-left:3px solid var(--gold);padding-left:8px}
+
+/* 證據關聯網 */
+.sel .opt3{opacity:.7}
+.relbox .q{margin:.4em 0}
+.rels{display:flex;gap:8px;flex-wrap:wrap}
+.rels .opt{flex:1 1 0;min-width:96px;text-align:center;font:400 17px var(--serif);letter-spacing:.1em}
+.rel{display:inline-block;margin:0 6px;padding:0 8px;border-radius:3px;font:400 12px var(--sans);color:#fff;background:#416963}
+.rel-矛盾{background:#b8392f}.rel-證據不足{background:#7a5544}
+.rels .opt.rel-支持,.rels .opt.rel-矛盾,.rels .opt.rel-證據不足{background:#f0dab1;color:var(--ink)}
+.rels .opt.right{background:#416963!important;color:#fff!important}
+
+/* 道具箱 */
+.itembox .items{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.item{padding:12px 14px;background:#f8ebcf;border:1px solid #a7815e;box-shadow:0 2px 0 #bb9973}
+.item .id{display:inline-block;margin-right:8px;font:400 15px var(--serif);color:var(--rose)}
+.item b{font:400 17px var(--serif)}
+.item.off{opacity:.55;background:transparent;border-style:dashed;box-shadow:none}
+.item .itx{margin:6px 0;font-size:14px}
+.pages{margin:6px 0 0;padding-left:1.3em}
+.pages li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;font-size:14px;border-bottom:1px dotted #c4a27d}
+.pages .b{padding:2px 12px;white-space:nowrap}
+.muted{color:#8b6a55}
+
+/* 人物剪影（立繪待補）：米色相框裡的剪影＋名牌，看得出是佔位 */
+.vn .por{position:absolute;right:24px;bottom:calc(100% + 6px);width:150px;padding:10px 10px 8px;display:flex;flex-direction:column;align-items:center;pointer-events:none;background:var(--paper-bg);border:2px solid #775244;outline:1px solid #e8b278;outline-offset:2px;box-shadow:0 8px 24px #1f110eb0}
+.vn .por svg{width:120px;height:132px;color:#8f6a55;opacity:.85}
+.vn .por span{margin-top:6px;padding:1px 14px;background:var(--wine);color:#ffebc5;border:1px solid #cb9c66;font:400 15px var(--serif);letter-spacing:.12em}
+.vn .por small{margin-top:3px;color:#7a5544;font:400 11px var(--sans)}
+.vn .por.por-lin svg{color:#7d6a55}.vn .por.por-chen svg{color:#5f7a74}.vn .por.por-huang svg{color:#9a5a52}
+.themegame .topic.on{background:var(--wine);color:#ffebc5}
+.themegame .qbox{margin-top:12px}
+
+@media (max-width:720px){
+ .lk-cards{grid-template-columns:1fr}
+ .lk-card{min-height:0}
+ .stages li{font-size:12.5px;padding:3px 8px 3px 3px}
+ .hintb{margin-left:0}
+ .vn .por{width:92px;right:10px;padding:6px 6px 4px}.vn .por svg{width:72px;height:80px}.vn .por span{font-size:13px;padding:1px 8px}
+}
+[hidden]{display:none!important}
+.dial .yr{min-width:4.4em;flex:none}
+
+/* v5.1：驗證狀態、前置查找三種形式、資料目錄、證據記錄欄位、印記 */
+.st{display:inline-block;padding:0 7px;border-radius:3px;font:400 11.5px/1.6 var(--sans);font-style:normal;color:#fff;background:#416963;vertical-align:1px}
+.st-待考證{background:#b07a2a}.st-DEMO{background:#b8392f}.st-虛構劇情{background:#6d5a8a}
+.lk-card .have{margin-left:6px;color:var(--green);font-style:normal;font-size:11px}
+.lk-card .yr{color:#8a4a33}
+.lk-form{display:inline-block;margin-bottom:4px;padding:1px 10px;border:1px solid var(--wine);color:var(--wine);font:400 13px var(--serif);letter-spacing:.1em}
+.lk-need{margin:10px 0 0;color:#6f5243;font-size:14px}
+.maplist{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.drawers{display:flex;flex-direction:column;gap:8px}
+.drawer-h{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 16px;background:#6d3a26;color:#ffe9bf;border:1px solid #dfab64;box-shadow:inset 0 0 0 2px #4a2518;font:400 17px var(--serif);letter-spacing:.12em;text-align:left}
+.drawer-h small{color:#f1cc91;font:400 12px var(--sans)}
+.drawer-h[aria-expanded="true"]{background:#8a4a33}
+.drawer .lk-cards{margin:8px 0 4px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card .st{margin:2px 0 4px;align-self:flex-start}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:6px 0;font-size:12.5px;line-height:1.5}
+.rec dt{color:#8a4a33}.rec dd{margin:0}
+.cat .kind{display:block;margin-bottom:2px;font:400 12px var(--sans);color:#8a4a33}
+.yr.seal{font:400 30px var(--serif);color:var(--rose)}
+details.more{margin-top:.3em;font-size:.85em;opacity:.85}
+details.more summary{cursor:pointer;font-size:.9em;opacity:.7;list-style:none}
+details.more summary::before{content:'▸ '}
+details.more[open] summary::before{content:'▾ '}
+.rp-list{margin:.4em 0;padding-left:1.2em;line-height:1.7}

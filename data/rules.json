@@ -1,0 +1,7 @@
+{
+ "_說明": "v5 可調整的規則。hint_cost：每看一次提示扣的「調查評價」點數，代價方式待 Sammi 決定，先設 0。replay_reward：從道具箱重看事件不給獎勵。 v5.1：事件時間依操作複雜度各自設定；30–45 分鐘是精簡主線目標。",
+ "hint_cost": 0,
+ "hint_cost_label": "調查評價",
+ "replay_reward": false,
+ "start_score": 100
+}
