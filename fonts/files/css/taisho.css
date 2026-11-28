@@ -1,0 +1,257 @@
+/* 塵封的財富・原型 v4：套用 Sammi 提供的大正浪漫美術素材（Dalin-Prototype-Assets.zip）
+   內容與功能沿用 v3，這個檔只蓋在 proto.css 上面改外觀：
+   ・色票：大正浪漫色彩見本（和紙米白 #F2E4C6、朱紅 #C74037、臙脂紅 #AD454C、青磁深綠 #416963、焦茶 #6D3A26、墨褐 #52463C、山吹金 #E1A75D）
+   ・字體：標題與按鈕＝ThenKhung（UoqMunThenKhung，OFL）；內文與對白＝Hina Mincho（OFL），缺字由思源宋體補
+   ・素材：assets/img/room.jpg（事務所與封面）、library.jpg（室內調查地點）、planner-book.jpg（調查日誌）、
+     envelope.svg、journal.svg、camellia.svg、cursor-magnifier*.svg（游標） */
+@font-face{font-family:'ThenKhung';src:url(../assets/fonts/ThenKhung-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Hina Mincho';src:url(../assets/fonts/HinaMincho-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+
+:root{--paper:#f2e4c6;--news:#efdcb9;--card:#f8ebcf;--ink:#4c3028;--ink2:#7a5544;--wine:#783c39;--wine2:#2c1917;--stamp:#b8392f;--green:#416963;--brass:#dfab64;--brass2:#e8c88a;
+ --tea:#6d3a26;--rose:#ad454c;--gold:#e1a75d;--btn:#9c4337;--btn-h:#a84d3d;
+ --serif:'ThenKhung','Noto Serif TC',serif;--kai:'Hina Mincho','Noto Serif TC',serif;--sans:'Hina Mincho','Noto Serif TC',serif;
+ --paper-bg:repeating-linear-gradient(0deg,#ffffff00 0 4px,#9c694211 5px,#ffffff00 6px),radial-gradient(ellipse at 55% 45%,#fff0d4,#f2e4c6 66%,#dfb98a)}
+html{font-synthesis:none}
+body{background:var(--wine2);font-family:var(--kai)}
+:focus-visible{outline:2px solid #ffe5a7;outline-offset:3px}
+
+/* 游標：放大鏡（可點的東西換成帶光點的放大鏡） */
+@media (any-pointer:fine){
+ :root{--cursor-inspect:url("../assets/img/cursor-magnifier.svg") 12 12,auto;--cursor-interact:url("../assets/img/cursor-magnifier-sparkle.svg") 12 12,pointer;cursor:var(--cursor-inspect)}
+ :is(button:enabled,a[href],[draggable="true"],label:has(input:enabled),.vn,.mark){cursor:var(--cursor-interact)}
+ button:disabled{cursor:var(--cursor-inspect)}
+}
+
+/* 捲軸 */
+.panel-b,.peek-b,.sched .acts,.sched .slots{scrollbar-color:#8f5d45 #e6cfaa;scrollbar-width:thin}
+
+/* 頂列 */
+.bar{background:#2c1917;color:#f2e4c6;border-bottom:1px solid #dfab6499;box-shadow:0 1px 0 #6c3b29;font:400 13px var(--sans)}
+.bar .t{font:400 19px var(--serif);color:#ffe9bf;letter-spacing:.16em}
+.bar .t i{color:#e8c88a;font-family:var(--latin)}
+.bar b{color:var(--gold)}
+.bar .saved{color:#d3bd9b}
+
+/* 按鈕：大正浪漫銘牌 */
+.plate{background:var(--btn);color:#ffebc7;border:1px solid #dfab64;outline:0;box-shadow:inset 0 0 0 2px #663c2d,inset 0 0 0 3px #dfab6475,0 .18em 0 #392118;border-radius:9px;padding:11px 22px 12px;font:400 18px/1.35 var(--serif);letter-spacing:.14em}
+.plate small{font:400 12.5px var(--sans);color:#f6d6a2;letter-spacing:.06em}
+.plate:hover:not(:disabled){background:var(--btn-h);color:#fff}
+.plate:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 0 0 2px #663c2d}
+.plate:disabled{opacity:.5}
+.plate.alt{background:#65443a;color:#ffebc7}.plate.alt small{color:#f1cc91}
+.b{background:#e9cda0;color:#633629;border:1px solid #a17056;border-radius:5px;font:400 15px var(--serif);letter-spacing:.08em;box-shadow:0 2px 0 #bb9973}
+.b:hover:not(:disabled){background:#f8dfaf;border-color:#a17056;color:#633629}
+.b:disabled{opacity:.5;box-shadow:none}
+.b.alt{background:#f5e4bf}
+.b.ghost{background:none;border-color:transparent;box-shadow:none;color:var(--tea)}
+.b.ghost:hover:not(:disabled){background:none;color:var(--stamp)}
+
+/* 共用裝飾 */
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 49% 54%,transparent 42%,#2c19176b 100%);pointer-events:none}
+.gframe{position:absolute;inset:2.4%;border:1px solid #dab88480;outline:1px solid #6c3b29;outline-offset:3px;pointer-events:none}
+.gframe::before,.gframe::after{content:"";position:absolute;width:8px;height:8px;background:#dfb883;rotate:45deg}
+.gframe::before{top:-4px;left:-4px}.gframe::after{bottom:-4px;right:-4px}
+
+/* 封面：事務所書桌近景＋標題，保留 v3 的真實圖資拱窗 */
+.cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,410px);grid-template-rows:auto 1fr;gap:18px 34px;padding:26px 44px 30px;background:#2c1917;overflow:hidden;min-height:100vh}
+.cover-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.cover-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.7);transform-origin:53% 64%;filter:blur(1.5px) brightness(.72)}
+.cover>*:not(.cover-bg){position:relative;z-index:1}
+.cover-title{grid-column:1/-1;text-align:center;color:#ffe9bf;text-shadow:0 2px 0 #5b2e20,0 4px 13px #2e140e}
+.cover-title h1{font:400 clamp(40px,6.2vw,92px)/1.15 var(--serif);letter-spacing:.12em;margin:.06em 0;padding-left:.12em}
+.cover-title .case{font:400 clamp(12px,1.25vw,19px) var(--kai);letter-spacing:.24em;color:#ffe4b3;display:flex;align-items:center;justify-content:center;gap:.8em}
+.cover-title .case i{width:3.2em;height:1px;background:#edbe80}
+.cover-title .issue{font:italic 400 clamp(12px,1.15vw,18px) var(--latin);letter-spacing:.27em}
+.cover .arch{margin:0;padding:14px 14px 0;background:var(--paper-bg);border:2px solid var(--tea);outline:1px solid #e8b278;outline-offset:2px;box-shadow:0 12px 40px #1f110eb0;align-self:stretch;min-height:0}
+.cover .arch .frame{min-height:360px;border:2px solid var(--tea);background:#e9e2c9}
+.cover .arch figcaption{border-top-color:#b27e55;color:var(--ink2);font-family:var(--kai)}
+.cover .side{padding:22px 26px 22px;background:var(--paper-bg);border:2px solid var(--tea);outline:1px solid #e8b278;outline-offset:2px;box-shadow:0 12px 40px #1f110eb0;gap:14px;align-self:start}
+.side .no{color:var(--wine)}
+.side h2{font:400 26px/1.5 var(--serif);color:#542e23}
+.side p{color:var(--ink2)}
+.side .plate{align-self:stretch}
+.dmap .bound{fill:#f2e4c6;stroke:var(--green)}.dmap .lbl{stroke:#f2e4c6}
+
+/* 事務所：room.jpg＋線索紙卡、紅線、鎖的數字疊在上面 */
+.room{background:#2c1917}
+.box{overflow:hidden;background:#442820}
+.box .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.box>svg.ov{pointer-events:none}
+.desk-item{position:absolute;display:block;height:auto;pointer-events:none;filter:drop-shadow(0 .23em .15em #412216a9)}
+.desk-item.env{left:48%;top:61.6%;width:9.3%;transform:rotate(8deg) scaleY(.68)}
+.desk-item.jrn{left:59%;top:61.2%;width:11.4%;transform:rotate(-5deg) scaleY(.56);transform-origin:top}
+.hot{border-radius:10px;z-index:2}
+.hot:hover,.hot:focus-visible{outline:0;box-shadow:inset 0 0 0 1px #ffdd9c99,inset 0 0 1.4em #fbbc5940,0 0 1em #f6cb8a66}
+.tag{z-index:3;background:#442820;color:#ffe9bd;border:1px solid #cd9859;outline:0;box-shadow:0 2px 0 #281613;padding:3px 11px;font:400 clamp(11px,1.05vw,15px) var(--serif);letter-spacing:.1em}
+.tag small{color:#f1cc91;font:400 clamp(10px,.85vw,12px) var(--sans)}
+.tag i{background:var(--stamp);color:#fff;border-radius:2px}
+.box .vignette{z-index:1}.box .gframe{z-index:1}
+
+/* 對話框：和紙對話框＋臙脂名牌 */
+.vn{left:50%;right:auto;transform:translateX(-50%);bottom:clamp(14px,5vh,48px);width:min(calc(100% - 32px),850px);padding:26px 28px 14px;background:var(--paper-bg);border:2px solid #775244;outline:1px solid #e8b278;outline-offset:2px;border-radius:2px 5px 5px 2px;box-shadow:0 12px 48px #1f110ec0;color:#4c3028;font:400 clamp(17px,1.7vw,22px)/1.65 var(--kai)}
+.vn::before{display:none}
+.vn .who{top:0;left:24px;transform:translateY(-50%);background:var(--wine);border:1px solid #542d2d;outline:1px solid #cb9c66;outline-offset:-4px;color:#ffebc5;padding:.3em .85em;font:400 17px/1.4 var(--serif);letter-spacing:.14em}
+.vn .who small{color:#f1cc91;font:400 12px var(--sans)}
+.vn .tx{display:block;margin:.35em 0 .3em}
+.vn.narr .tx{color:#6d4a3a}
+.vn .nx{display:block;width:max-content;margin-left:auto;padding:.3em 1em;background:var(--btn);color:#ffebc7;border:1px solid #dfab64;border-radius:9px;box-shadow:inset 0 0 0 2px #663c2d,0 .15em 0 #392118;font:400 14px/1.5 var(--serif);letter-spacing:.1em}
+
+/* 彈窗：和紙 */
+.panel{background:#2b19168a;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.panel-in,.peek-in{background:var(--paper-bg);border:2px solid var(--tea);outline:1px solid #e8b278;outline-offset:2px;box-shadow:0 12px 60px #1f110eb0;color:#542e23}
+.panel-h{border-bottom:1px solid #b27e557f;padding:12px 24px 10px}
+.panel-h h2{font:400 24px var(--serif);letter-spacing:.12em;color:#542e23}
+.panel-h h2 small{font:400 12.5px var(--sans);color:#86513b;letter-spacing:.12em}
+.panel-h .b{background:var(--btn);color:#ffebc7;border:1px solid #dfab64;box-shadow:inset 0 0 0 2px #663c2d,0 .15em 0 #392118;border-radius:9px;text-decoration:none;font:400 15px var(--serif);padding:6px 16px;min-height:40px}
+.panel-h .b:hover:not(:disabled){background:var(--btn-h);color:#fff}
+.peek{background:#2b1916b0;backdrop-filter:blur(6px)}
+
+/* 委託信 */
+.letter{background:none;border:0;transform:none;padding:4px 8px;max-width:560px;margin:0 auto;font:400 18px/1.95 var(--kai);color:#542e23}
+.paper-kicker{font:400 12px var(--sans);letter-spacing:.16em;color:#86513b;border-bottom:1px solid #b27e557f;padding-bottom:.6em;margin-bottom:.4em}
+.paper-footer{margin-top:.8em;border-top:1px solid #b07e55;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:.8em}
+.paper-footer img{width:34px;height:34px}
+.letter .fic{font-size:11.5px}
+
+/* 調查檔案：綠呢線索板＋推理桌 */
+.panel.archive .panel-in,.peek-in{background:#eedbbb;border:5px double #946647;outline:0}
+.board2 .files{padding:16px 18px 20px;border:6px double #ae8459;box-shadow:inset 0 0 12px #2736288f,0 4px 0 #9a6744;background:radial-gradient(ellipse at 35% 18%,#75806a,#4c5a4c);color:#fff0d0}
+.board2 .files h3{border-bottom-color:#e8c88a88;color:#fff0d0}.board2 .files h3 span{color:#ffd796}
+.board2 .files .how{color:#f2e4c6d9}
+.files .card{border:0;border-radius:2px;box-shadow:1px 3px 0 #293b30;transform:rotate(-.8deg);background:#f5e4bf;color:#5a3b30}
+.files .card:nth-child(even){transform:rotate(.9deg);background:#ead2a6}
+.files .card.got::before{content:"";position:absolute;top:-4px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#a74e42;box-shadow:1px 1px #613c37}
+.files .card .hd{border-bottom-color:#a9705380}
+.files .card .id{font:700 16px var(--latin);color:#873d36}
+.files button.card:hover{transform:rotate(0) scale(1.02);box-shadow:0 0 .7em #f3c575}
+.files .card.on{outline:3px solid #ffd796;outline-offset:2px;background:#fff1d2;transform:none}
+.files .card.empty{background:none;border:1.5px dashed #e8d2a2aa;box-shadow:none;color:#f2e4c6cc;transform:none}
+.files .card.empty .id{color:#ffd796}.files .card.empty .form{color:#f2e4c6aa}
+.card.new,.ded.new{box-shadow:0 0 0 2px var(--stamp),1px 3px 0 #293b30}
+.card .use{border-left-color:var(--rose)}
+.board2 .reason h3{color:#542e23}
+.compare{background:#faf0d8;border:2px dashed #a98468;outline:0;border-radius:34px 42px 30px 38px/26px 30px 24px 28px;padding:16px 18px}
+.sel{color:#873d36}
+.ded{background:#f5e4bf;border:1px solid #c6a574;border-left:3px solid var(--wine)}
+.ded.open{background:#faf0d8aa;border:1px dashed #a98468;border-left:3px dashed #a98468}
+.ded .req{background:var(--wine);border-radius:2px}
+
+/* 調查日誌：planner-book.jpg（桌機兩頁；手機改單頁紙） */
+.panel.book{align-items:center}
+.panel.book .panel-in{width:min(100%,calc((100vh - 44px) * 1.5),1320px);aspect-ratio:3/2;max-height:100%;background:url(../assets/img/planner-book.jpg) center/100% 100% no-repeat;border:0;outline:0;box-shadow:0 16px 45px #2e1818a0;border-radius:16px;padding:6.2% 9.2% 10.6% 9.6%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);column-gap:7.4%}
+.panel.book .panel-h{grid-column:1/-1;border-bottom:0;padding:0 0 4px;align-items:flex-start}
+.panel.book .panel-h h2{font-size:clamp(20px,2.3vw,32px);line-height:1.15}
+.panel.book .panel-h h2 small{display:block;margin:4px 0 0}
+.panel.book .panel-b{grid-column:1/-1;padding:0;overflow:hidden}
+.panel.book .sched{height:100%;column-gap:7.4%;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);row-gap:10px}
+.panel.book .sched .acts{grid-column:1;grid-row:1/span 2;overflow:auto;min-height:0;padding-right:6px}
+.panel.book .sched .state{grid-column:2;grid-row:1;margin:4px 6px 2px}
+.panel.book .sched .slots{grid-column:2;grid-row:2;overflow:auto;min-height:0;padding-right:4px}
+.sched h3{border-bottom:1px solid #a976575e;font:400 18px var(--serif);color:#6d382e}
+.sched h3 span{color:#a8583a;font-family:var(--latin);font-size:16px}
+.act{border-bottom-color:#a976575e}
+.act b{font:400 16px var(--serif);color:#6d382e}
+.act p{font:400 13.5px/1.6 var(--kai);color:#6a4a3c}
+.act .kind{font:400 12px var(--sans);color:#a8583a}
+.slot{border-bottom:0;min-height:52px}
+.slot .no{color:#a8583a}
+.slot .empty{border:1px dashed #b28a67;border-radius:5px;color:#7a5544;font-family:var(--kai)}
+.slot.full{background:#fdf2dc;border:1px solid #c6a574;border-radius:5px}
+.slot b{font:400 15px var(--serif);color:#6d382e}
+.slot.over .empty{border-color:var(--stamp);background:#c7403712}
+.mv button{border:1px solid #a17056;background:#e9cda0;color:#633629;border-radius:4px}
+.mv button:hover:not(:disabled){background:#f8dfaf;color:#633629}
+.rule{font-family:var(--kai)}
+.state{border:1px solid #a17056;outline:0;border-radius:6px;background:#fdf2dc}
+.state b{font:400 17px var(--serif);color:#6d382e}
+.state.st-d{background:var(--green);color:#fff6e0;border-color:#2c4a45}.state.st-d b{color:#ffe9bf}
+.state.st-d .plate{background:var(--gold);color:#3b2116}.state.st-d .plate small{color:#5a3424}
+
+/* 外勤：室內地點用插畫 */
+.field{background:#2c1917}
+.scene .scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scene .cap{color:#fff0d4dd;text-shadow:0 1px 2px #2c1917}
+.place{background:#f4e1bce8;border:3px double #a97c58;box-shadow:0 4px 0 #54362a50;transform:none;font-family:var(--kai)}
+.place b{font:400 22px var(--serif);color:#542e23}.place span{color:#86513b}
+.ticket{background:#f4e1bce8;border:3px double #a97c58;box-shadow:0 4px 0 #54362a50;transform:none}
+.ticket h3{font:400 15px var(--serif);border-bottom-color:#a97c58}
+.ticket .now{color:var(--stamp)}
+
+/* 小遊戲、日報、文件 */
+.clip{background:#fbf0d9;border-color:#a7815e}
+.clip-mast{border-bottom-color:#6d3a26}
+.dcard{background:#fbf0d9;border-color:#a7815e}
+.dcard b{border-bottom-color:#a7815e;font-weight:400}
+.opt{background:#f0dab1;border:1px solid #a7815e;box-shadow:0 2px 0 #bb9973;color:#57382c;font-family:var(--kai)}
+.opt:hover:not(:disabled){background:#f8dfaf;color:#57382c}
+.opt.right{background:var(--green);border-color:var(--green);color:#fff6e0}
+.topic{background:#f0dab1;border-color:#a7815e;box-shadow:0 2px 0 #bb9973}
+.topic:hover:not(:disabled){background:#f8dfaf;color:#57382c}
+.who-card{background:#fbf0d9;border-color:#a7815e;outline-color:#e1a75d}
+.report{background:#fbf0d9;border-color:#a7815e;transform:none}
+.rp-mast{border-bottom-color:#6d3a26}.rp-mast b{font-weight:400;color:#542e23}
+.rp-sum{border-color:#a7815e}.rp-sum div{border-left-color:#a7815e}
+.digit{color:var(--wine);border-color:var(--wine)}
+.fb.ok{color:#2f5a50}
+.order li{background:#fbf0d9;border-color:#a7815e}
+.mapbox{border:4px double #a7815e}
+.scenegame .sbox{border:4px double #a7815e}
+
+/* 寶箱：焦茶底＋房間圖的寶箱特寫 */
+.panel.brass .panel-in{background:radial-gradient(ellipse at 50% 20%,#4d2f27,#2f1c18 75%);border:2px solid #6d3a26;outline:1px solid #e1a75d}
+.panel.brass .panel-h{border-bottom-color:#e1a75d66}.panel.brass .panel-h h2{color:#ffe1a0}.panel.brass .panel-h h2 small{color:#e8c88a}
+.chest-pic{position:relative;width:min(420px,100%);aspect-ratio:1.584;background:url(../assets/img/room.jpg) 3.52% 87%/487.8% 434.8% no-repeat;border:2px solid #e1a75d;box-shadow:0 8px 24px #0008;margin:0 0 14px}
+.chest-pic .lk{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:italic 700 clamp(16px,2.4vw,26px) var(--latin);color:#fff1d2}
+.chest-pic .lk.on{background:#ad454c;border:2px solid #ffe1a0;box-shadow:0 0 10px #ffe1a0aa}
+.chest-pic .lk-frame{left:23.2%;top:68%}.chest-pic .lk-chimney{left:51%;top:85%}.chest-pic .lk-field{left:79%;top:68%}
+.chest-pic .lit{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#ffe1a088,transparent 65%)}
+.chest .lead{color:#f2e4c6}
+.lock{background:#4d2f27;border-color:#dfab64;outline-color:#dfab6466;border-radius:4px}
+.lock .nm{color:#ffe1a0}.lock .glyph{color:#e8c88a}
+.lock .plate{background:var(--btn)}
+.code{background:#4d2f27;border-color:#dfab64;outline-color:#dfab6466}
+.code h3{color:#ffe1a0}
+
+/* 提示訊息 */
+.toast{background:#442820;color:#ffe9bd;outline:0;border:1px solid #cd9859;box-shadow:0 2px 0 #281613;font:400 15px var(--serif);letter-spacing:.08em}
+
+/* 結局 */
+.ending .end-slot{background:#fbf0d9;border-color:var(--rose)}
+
+/* Leaflet：地圖上的字維持無襯線，GIS 資訊比較好讀 */
+.leaflet-container,.swipe-label,.tile-warning,.lu-legend{font-family:'Noto Sans TC',sans-serif}
+
+@media (max-width:860px){
+ body{background:var(--paper)}
+ .cover{grid-template-columns:1fr;padding:18px 14px 28px;gap:14px}
+ .cover-bg img{transform:scale(2.2)}
+ .cover .arch .frame{min-height:260px}
+ .cover .side{padding:16px 16px 18px}
+ .objlist{background:var(--paper-bg)}
+ .objlist button{font:400 17px var(--serif);border-bottom-color:#a976575e;color:#542e23}
+ .objlist small{font:400 12.5px var(--sans);color:#a8583a}
+ .vn{left:8px;right:8px;width:auto;transform:none;bottom:8px;padding:22px 16px 10px;font-size:16.5px;line-height:1.7}
+ .vn .who{left:14px;font-size:15px}
+ .panel-in,.peek-in{outline:0;border-width:0}
+ .panel.book{align-items:stretch}
+ .panel.book .panel-in{display:flex;aspect-ratio:auto;width:100%;max-height:none;padding:0;border-radius:0;background:#fbecd0;border:6px solid #a9524a;box-shadow:inset 0 0 0 3px #e9c58f}
+ .panel.book .panel-h{padding:10px 14px 8px;border-bottom:1px solid #a976575e}
+ .panel.book .panel-b{overflow:auto;padding:12px 14px 150px}
+ .panel.book .sched{display:flex;flex-direction:column;height:auto;gap:18px}
+ .panel.book .sched .acts,.panel.book .sched .slots{overflow:visible;padding:0}
+ .panel.book .sched .state{margin:4px 0}
+ .board2 .files{padding:12px 10px 14px}
+ .files .card,.files .card:nth-child(even){transform:none}
+ .chest-pic{width:100%}
+}
+
+/* 數字一律用齊線數字（Cormorant 預設是舊式數字，0 會像 o） */
+body,.bar b,.digit,.rp-sum b,.slot .no,.side .no,.files .card .id,.sched h3 span,.board2 h3 span{font-variant-numeric:lining-nums}
+.act .add{white-space:nowrap;flex:none}
+/* 委託信：窄的信紙彈窗 */
+.panel.letterp{align-items:center}
+.panel.letterp .panel-in{width:min(640px,100%);max-height:100%}
+@media (max-width:860px){.panel.letterp{align-items:stretch}.panel.letterp .panel-in{width:100%}}
+/* Cormorant 沒有齊線數字，數字改用 ThenKhung */
+.bar b,.rp-sum b,.digit,.slot .no,.files .card .id,.sched h3 span,.board2 h3 span,.chest-pic .lk,.code .order .yr{font-family:var(--serif);font-style:normal;font-weight:400}
+.panel-h .b{white-space:nowrap;flex:none}
